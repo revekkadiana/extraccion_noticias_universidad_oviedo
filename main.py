@@ -16,7 +16,7 @@ def initialize_paths():
     return auth_config_path, database_path, vector_db_path
 
 def initialize_search_manager(vector_db_path, database_path):
-    model_name = 'intfloat/multilingual-e5-small'
+    model_name = 'Alibaba-NLP/gte-multilingual-base'
     embedding_model = EmbeddingGenerator(model_name = model_name)
     vector_db = ChromaVectorEngine(embedding=embedding_model, persist_directory=vector_db_path, sqlite_path=database_path)
     search_manager = SearchManager(embedding_model=embedding_model, vector_engine=vector_db, chunk_size=500, chunk_overlap=100)
