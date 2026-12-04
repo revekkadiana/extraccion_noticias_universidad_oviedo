@@ -2,7 +2,7 @@ from sentence_transformers import SentenceTransformer
 
 class EmbeddingGenerator:
     def __init__(self, model_name = 'sentence-transformers/distiluse-base-multilingual-cased-v2'):
-        self.model = SentenceTransformer(model_name)
+        self.model = SentenceTransformer(model_name, trust_remote_code=True,revision="9bbca17")
         self.embedding_size = self.model.get_sentence_embedding_dimension()
 
     def generate_embedding(self, text):
